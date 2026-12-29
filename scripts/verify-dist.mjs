@@ -8,6 +8,7 @@ import { mechanicRecords } from '../src/lib/mechanics.mjs';
 import { practiceRecords } from '../src/lib/practice.mjs';
 import { lensRecords } from '../src/lib/lenses.mjs';
 import { jamSnapshot, getJams } from '../src/lib/jams.mjs';
+import { currentJams } from '../src/lib/jam-time.mjs';
 import { getResources } from '../src/lib/resources.mjs';
 import {
   buildKnowledge,
@@ -676,17 +677,28 @@ if (!jamExport || !Number.isFinite(Date.parse(jamExport.generatedAt))) {
       continue;
     }
     const catalog = getJams(lang, new Date(snapshotAt));
+    const cards = currentJams(
+      [...catalog.events, ...catalog.discovery.listings],
+      Date.parse(snapshotAt),
+    );
     if (
-      $('[data-jam]').length !== catalog.events.length ||
-      $('[data-jam-count]').text() !== String(catalog.events.length)
+      $('[data-jam]')
+        .map((_, node) => $(node).attr('data-jam-id'))
+        .get()
+        .join() !== cards.map((event) => event.id).join() ||
+      $('[data-jam-count]').text() !== String(cards.length) ||
+      $('[data-jam-fetched-at]').attr('datetime') !==
+        catalog.discovery.fetchedAt
     )
-      errors.push(`Jams ${lang}: HTML count differs from its source snapshot`);
-    for (const event of catalog.events) {
+      errors.push(`Jams ${lang}: HTML differs from its source snapshot`);
+    for (const event of cards) {
       const card = $(`[data-jam-id="${event.id}"]`);
       if (
-        card.find('h3').text() !== event.title ||
-        card.find('.jam-requirements').text() !== event.requirements ||
+        card.find('h3 a').first().text() !== event.title ||
+        ('requirements' in event &&
+          card.find('.jam-requirements').text() !== event.requirements) ||
         card.find('.jam-entry').attr('href') !== event.url ||
+        card.attr('data-starts-at') !== event.startsAt ||
         card.attr('data-ends-at') !== event.endsAt
       )
         errors.push(

@@ -23,3 +23,38 @@ export function currentJams(events, now = Date.now()) {
       );
     });
 }
+
+/** @param {'ru' | 'en'} lang */
+export function jamFormatters(lang) {
+  const locale = lang === 'ru' ? 'ru-RU' : 'en-GB';
+  /** @type {Intl.DateTimeFormatOptions} */
+  const date = {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  };
+  /** @type {Intl.DateTimeFormatOptions} */
+  const time = { ...date, hour: '2-digit', minute: '2-digit' };
+  const day = new Intl.DateTimeFormat(locale, date);
+  const minutes = new Intl.DateTimeFormat(locale, time);
+  const seconds = new Intl.DateTimeFormat(locale, {
+    ...time,
+    second: '2-digit',
+  });
+  const numbers = new Intl.NumberFormat(locale);
+  return {
+    /** @param {string} value */
+    date: (value) => day.format(new Date(value)),
+    /** @param {string} value */
+    time(value) {
+      const instant = new Date(value);
+      return (instant.getUTCSeconds() ? seconds : minutes).format(instant);
+    },
+    /** @param {number} count */
+    joined: (count) =>
+      lang === 'ru'
+        ? `Участников: ${numbers.format(count)}`
+        : `${numbers.format(count)} joined`,
+  };
+}
