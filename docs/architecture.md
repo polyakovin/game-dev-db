@@ -98,7 +98,7 @@ Mechanic taxonomies use bilingual JSON under `src/data/mechanics/` as their sing
 
 Design lenses use `src/data/lenses.json` as a single bilingual source. `src/lib/lenses.mjs` localizes records, derives counts and Markdown, and validates coverage and attribution. New exports extend v1 additively. See [the lens content contract](lenses-content.md).
 
-Game jams use `src/data/jams.json`. Shared pure time helpers enforce exclusive submission deadlines at build and read time; browser updates handle stale deployments and pages left open. `src/lib/jams.mjs` validates/localizes data and produces the additive v1 snapshot. A daily verified Pages deployment refreshes no-JavaScript HTML and JSON, whose consumers must still filter deadlines at read time. Event discovery and date changes remain editorial updates. See [the jam contract](jams-content.md).
+Game jams combine the bilingual editorial records in `src/data/jams.json` with a dated itch.io selection in `src/data/jam-listings.json`. The Pages job refreshes the latter once before verification. `src/lib/jams.mjs` filters expired and duplicate entries for HTML and the v1 snapshot. Only editorial records enter the shared knowledge collection. The browser searches the combined selection, tracks deadlines and periodically checks the same-origin snapshot for newer listings. See [the jam contract](jams-content.md).
 
 - **Content:** lesson Markdown and validated frontmatter, plus the bilingual resource catalog in `src/data/resources.json`. Keep editorial content out of page components where it can be shared through the collection.
 - **Presentation:** Astro layouts, components, styles, and language-specific interface labels. Use semantic HTML and preserve keyboard access.

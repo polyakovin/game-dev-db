@@ -1,0 +1,92 @@
+---
+import KnowledgeLinks from './KnowledgeLinks.astro';
+import Icon from './Icon.astro';
+import type { getJams } from '../lib/jams.mjs';
+import { jamStatus, type jamFormatters } from '../lib/jam-time.mjs';
+import type { Locale } from '../lib/site';
+
+type Catalog = ReturnType<typeof getJams>;
+interface Props {
+  lang: Locale;
+  event?: Catalog['events'][number] | Catalog['discovery']['listings'][number];
+  now: number;
+  format: ReturnType<typeof jamFormatters>;
+  labels: { open: string; upcoming: string };
+}
+
+// The empty variant supplies the same markup for listings arriving in an open tab.
+const { lang, event, now, format, labels } = Astro.props;
+const ru = lang === 'ru';
+const open = event && jamStatus(event, now) === 'open';
+const editorial = event && 'organizer' in event ? event : null;
+---
+
+<article
+  id={event?.id}
+  class="jam-card"
+  data-jam={event ? '' : undefined}
+  data-jam-id={event?.id}
+  data-jam-listing={event && !editorial ? '' : undefined}
+  data-starts-at={event?.startsAt}
+  data-ends-at={event?.endsAt}
+>
+  <div class="jam-card-top">
+    <span class:list={['jam-status', { 'is-open': open }]} data-jam-status>
+      {open ? labels.open : labels.upcoming}
+    </span>
+    <span class="jam-countdown" data-jam-countdown></span>
+  </div>
+  <h3>
+    <a href={event?.url}>{event?.title}</a>
+  </h3>
+  {editorial ? (
+    <p class="jam-organizer">{editorial.organizer}</p>
+  ) : (
+    <p class="jam-organizer">
+      itch.io ·{' '}
+      <span data-jam-joined>
+        {event && 'joined' in event && format.joined(event.joined)}
+      </span>
+    </p>
+  )}
+  <dl class="jam-dates">
+    <div>
+      <dt>{ru ? 'Старт' : 'Starts'}</dt>
+      <dd>
+        <time datetime={event?.startsAt}>
+          {event && format.time(event.startsAt)}
+        </time>
+      </dd>
+    </div>
+    <div>
+      <dt>{ru ? 'Подать до' : 'Submit before'}</dt>
+      <dd>
+        <time datetime={event?.endsAt}>
+          {event && format.time(event.endsAt)}
+        </time>
+      </dd>
+    </div>
+  </dl>
+  {editorial && (
+    <details class="jam-details">
+      <summary>{ru ? 'Условия участия' : 'Entry requirements'}</summary>
+      <p class="jam-description">{editorial.description}</p>
+      <p class="jam-requirements">{editorial.requirements}</p>
+      <KnowledgeLinks identity={`jam/${editorial.id}`} lang={lang} compact />
+    </details>
+  )}
+  <div class="jam-card-bottom">
+    <a class="jam-entry" href={event?.url}>
+      {ru ? 'Правила и участие' : 'Rules and entry'}{' '}
+      <Icon name="external" size={15} />
+    </a>
+    {editorial && (
+      <span>
+        {ru ? 'Проверено' : 'Checked'}{' '}
+        <time datetime={editorial.verifiedAt}>
+          {format.date(editorial.verifiedAt)}
+        </time>
+      </span>
+    )}
+  </div>
+</article>

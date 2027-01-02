@@ -26,7 +26,7 @@ export async function GET() {
     `- [Lessons JSON](${absolute('api/v1/lessons.json')}): metadata, source links and complete Markdown bodies.`,
     `- [Learning paths JSON](${absolute('api/v1/learning-paths.json')}): bilingual routes with ordered lesson links, prerequisites, exercises, lenses and completion checks.`,
     `- [Resources JSON](${absolute('api/v1/resources.json')}): curated external sources; original licenses apply.`,
-    `- [Game jams JSON](${absolute('api/v1/jams.json')}): bilingual current and upcoming events, official entry links and discovery calendars. Static snapshot: keep only events with Date.parse(endsAt) > your current time; endsAt is the submission deadline.`,
+    `- [Game jams JSON](${absolute('api/v1/jams.json')}): bilingual events, itch.io discovery.listings and calendars. In both events and discovery.listings keep only records with Date.parse(endsAt) > your current time. endsAt is the submission deadline.`,
     `- [Mechanics JSON](${absolute('api/v1/mechanics.json')}): full bilingual taxonomies, variants, design notes, examples and sources.`,
     `- [Practice JSON](${absolute('api/v1/practice.json')}): original bilingual design exercises, constraints, steps, deliverables and checks.`,
     `- [Lenses JSON](${absolute('api/v1/lenses.json')}): attributed game-design lenses and original review prompts, both languages.`,

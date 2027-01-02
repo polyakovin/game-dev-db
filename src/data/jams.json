@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2027-01-02",
   "events": [
     {
       "id": "scream-jam-2026",
@@ -76,6 +76,66 @@
       }
     },
     {
+      "id": "beginners-jam-winter-2026",
+      "title": {
+        "ru": "Beginner's Jam Winter 2026",
+        "en": "Beginner's Jam Winter 2026"
+      },
+      "organizer": "Vatredox",
+      "url": "https://itch.io/jam/beginners-jam-winter-2026",
+      "startsAt": "2026-12-26T16:00:00Z",
+      "endsAt": "2027-01-03T23:00:00Z",
+      "verifiedAt": "2026-12-29",
+      "description": {
+        "ru": "Сделайте игру на тему «Рождество отменяется!» («Christmas is Canceled!»). Участвовать можно одному или в команде любого размера, но все участники должны быть новичками.",
+        "en": "Make a game for the theme “Christmas is Canceled!” Enter solo or in a team of any size. Everyone on the team must be a beginner."
+      },
+      "requirements": {
+        "ru": "Любой движок. Игра должна поддерживать клавиатуру и мышь. Укажите ссылки на сторонние бесплатные ассеты. Генеративный ИИ разрешён только для текста, включая код.",
+        "en": "Use any engine and support keyboard and mouse. Link to any free third-party assets you use. You may use generative AI only for text, including code."
+      }
+    },
+    {
+      "id": "defold-gamemaker-jam",
+      "title": {
+        "ru": "Defold + GameMaker Jam",
+        "en": "Defold + GameMaker Jam"
+      },
+      "organizer": "paweljarosz, GameMaker",
+      "url": "https://itch.io/jam/defold-gamemaker-jam",
+      "startsAt": "2027-01-18T12:00:00Z",
+      "endsAt": "2027-01-31T22:59:59Z",
+      "verifiedAt": "2026-12-29",
+      "description": {
+        "ru": "За две недели сделайте игру в Defold или GameMaker на тему, которую объявят на старте. Жюри выберет лучшие игры отдельно для каждого движка.",
+        "en": "Build a game in Defold or GameMaker in two weeks. The hosts reveal the theme at the start, and the jury picks winners for each engine."
+      },
+      "requirements": {
+        "ru": "Можно участвовать одному или в команде любого размера. Укажите движок на странице игры. Нужна версия для браузера, Windows, macOS или Linux с управлением клавиатурой и мышью. Генеративный ИИ запрещён для графики, звука и обложки.",
+        "en": "Enter solo or in a team of any size. Name your engine on the game page. Support keyboard and mouse in a browser or on Windows, macOS or Linux. No generative AI for art, audio or the itch.io thumbnail."
+      }
+    },
+    {
+      "id": "games-for-blind-gamers-6",
+      "title": {
+        "ru": "Games for Blind Gamers 6",
+        "en": "Games for Blind Gamers 6"
+      },
+      "organizer": "Ericbomb, Patricia, shiftBacktick",
+      "url": "https://itch.io/jam/games-for-blind-gamers-6",
+      "startsAt": "2027-02-05T06:00:00Z",
+      "endsAt": "2027-03-08T06:00:00Z",
+      "verifiedAt": "2026-12-29",
+      "description": {
+        "ru": "За месяц сделайте игру, в которую можно играть без зрения. Проверьте её вместе с незрячими игроками. Жанр выбираете вы.",
+        "en": "Spend a month making a game that people can play without sight. Test it with blind players. You can choose any genre."
+      },
+      "requirements": {
+        "ru": "Начните разработку после старта, самостоятельно или в команде любого размера. Нужна версия для браузера или Windows. Организаторы просят не генерировать код и ассеты с помощью ИИ, но разрешают использовать его для устранения барьеров доступности.",
+        "en": "Start development during the jam, solo or in a team of any size. Publish a web or Windows build. The hosts ask you to avoid generative AI for code and assets but allow it to address accessibility barriers."
+      }
+    },
+    {
       "id": "one-more-run-v",
       "title": {
         "ru": "One More Run V: Vulgar Mode",
@@ -85,14 +145,34 @@
       "url": "https://itch.io/jam/luxodd-jam-chapter-v",
       "startsAt": "2027-02-06T01:00:00Z",
       "endsAt": "2027-02-13T01:00:00Z",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2027-01-02",
       "description": {
         "ru": "Сделайте короткую аркадную игру для посетителей бара. В игры финалистов можно будет бесплатно сыграть на автоматах в двух барах. По итогам тестирования победят три игры с наибольшим общим числом сыгранных партий.",
         "en": "Make a short arcade game for a bar crowd. Finalists go on free play at two bar arcades. After both playtests, the three games with the most plays across the two bars win."
       },
       "requirements": {
-        "ru": "Участвуйте самостоятельно или в команде. Опубликуйте на itch.io бесплатную браузерную версию и укажите кнопки для старта, игры и новой попытки. Подойдёт обычный геймпад. Если в игре есть выраженная взрослая тематика, отметьте это на её странице.",
-        "en": "Enter solo or with a team. Publish a free browser build on itch.io and list the buttons to start, play and retry. A standard gamepad works. Flag strong adult content on the project page."
+        "ru": "Участвуйте самостоятельно или в команде. Опубликуйте на itch.io бесплатную браузерную версию и укажите кнопки для старта, игры и новой попытки. Игра должна поддерживать обычный геймпад. Если в игре есть выраженная взрослая тематика, отметьте это на её странице.",
+        "en": "Enter solo or with a team. Publish a free browser build on itch.io and list the buttons to start, play and retry. The game must work with a standard gamepad. Flag strong adult content on the project page."
+      }
+    },
+    {
+      "id": "brackeys-game-jam-2027-1",
+      "title": {
+        "ru": "Brackeys Game Jam 2027.1",
+        "en": "Brackeys Game Jam 2027.1"
+      },
+      "organizer": "Brackeys, Duxez, AquaXV, Yasahiro",
+      "url": "https://itch.io/jam/brackeys-17",
+      "startsAt": "2027-02-14T11:00:00Z",
+      "endsAt": "2027-02-21T11:00:00Z",
+      "verifiedAt": "2026-12-29",
+      "description": {
+        "ru": "За неделю сделайте игру на тему, которую Brackeys объявит на старте. После сдачи работ участники играют в игры друг друга и голосуют.",
+        "en": "You have a week to make a game based on the theme Brackeys announces at the start. After submissions close, participants play and rate each other’s games."
+      },
+      "requirements": {
+        "ru": "Можно участвовать одному или в команде. Организаторы советуют собирать команды до трёх человек, но не ограничивают их размер. Больше подробностей появится за месяц до старта.",
+        "en": "Enter solo or with a team. The hosts recommend teams of three or fewer, but there’s no size limit. They plan to post more details a month before the jam."
       }
     },
     {

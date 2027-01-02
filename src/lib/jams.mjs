@@ -1,13 +1,22 @@
 import { CONTENT_ATTRIBUTION } from './site-config.mjs';
 import data from '../data/jams.json' with { type: 'json' };
+import discovery from '../data/jam-listings.json' with { type: 'json' };
+import { isJamDiscovery } from './jam-listings.mjs';
 import { currentJams } from './jam-time.mjs';
 import { orderEntries } from './content-order.mjs';
 
 export const jamData = data;
 export const jamReadTimeRule =
-  'Keep only events with Date.parse(endsAt) > current time. startsAt <= current time means open; otherwise upcoming. endsAt is the exclusive submission deadline, not the voting deadline.';
+  'In events and discovery.listings keep only records with Date.parse(endsAt) > current time. startsAt <= current time means open. Later starts are upcoming. endsAt is the exclusive submission deadline, not the voting deadline.';
 
 export function jamSnapshot(now = new Date()) {
+  const events = currentJams(data.events, now.getTime());
+  const listings = currentJams(discovery.listings, now.getTime()).filter(
+    (listing) =>
+      !events.some(
+        (event) => event.id === listing.id || event.url === listing.url,
+      ),
+  );
   return {
     schemaVersion: 1,
     generatedAt: now.toISOString(),
@@ -17,7 +26,8 @@ export function jamSnapshot(now = new Date()) {
     rights:
       'Original editorial summaries are CC BY 4.0. Linked events and their rules retain their owners’ rights.',
     readTimeRule: jamReadTimeRule,
-    events: currentJams(data.events, now.getTime()),
+    events,
+    discovery: { ...discovery, listings },
     calendars: orderEntries(data.calendars, 'jam-calendars'),
   };
 }
@@ -64,6 +74,7 @@ export function validateJams(value = data) {
       check(text(v?.[lang]), `${key}: missing ${lang}`);
   };
   check(date(value?.updatedAt), 'invalid updatedAt');
+  check(isJamDiscovery(discovery), 'invalid itch.io calendar snapshot');
   const ids = new Set();
   const urls = new Set();
   for (const group of ['events', 'calendars']) {

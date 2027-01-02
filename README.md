@@ -9,7 +9,7 @@ gamemechanics.pro is an open-source game development reference in Russian and En
 - Original lessons about game foundations, design, engineering, and AI-assisted workflows.
 - Five learning paths cover a first verifiable prototype, level design, balance, NPC behavior and game verification. Each pairs lessons with exercises, design lenses and checks.
 - Curated links to primary documentation and useful external learning resources.
-- Current and upcoming game jams with official entry links, automatic deadline expiry and discovery calendars in Russian and English.
+- Searchable game jams with daily itch.io listings, bilingual picks, countdowns and official entry links.
 - [Animation Lab](https://gamemechanics.pro/ru/animation-lab/): local 3D model and animation inspection, portrait PNG and browser video export, with RU/EN controls. See [usage and browser limits](docs/animation-lab.md).
 - Bilingual mechanic references for genres, puzzles, dialogue, drawing, investigation, children and education, RPG grind, engagement, electronic devices and physical input. Includes complete discussion catalogs and the attributed Boss Fight Atlas and Game Mechanics indexes; see [coverage](docs/research/discussion-mechanics.md).
 - The [card library](https://gamemechanics.pro/ru/mechanics/cards/) covers all 1268 active canonical mechanics. Each card has a short explanation in both languages and an annotated WebP screenshot.
@@ -80,7 +80,7 @@ The owner's global Codex Stop hook commits scoped task changes and hands the
 current `main` release to verified Pages CI through `.codex/release.json`. See [hook setup and
 release recovery](docs/codex-hooks.md).
 
-Game jams are available at [`ru/jams/`](https://gamemechanics.pro/ru/jams/) and [`en/jams/`](https://gamemechanics.pro/en/jams/). The browser hides events at their submission deadline. A daily verified deployment refreshes static snapshots; JSON consumers must filter `endsAt > now` at read time. New events remain curated editorial additions. See [the jam content contract](docs/jams-content.md).
+The [Russian](https://gamemechanics.pro/ru/jams/) and [English](https://gamemechanics.pro/en/jams/) jam calendars combine editorial picks with listings from itch.io. Filter by submission status, duration or source. Pages refreshes the listings daily. To update the local snapshot, run `npm run refresh:jams`. JSON consumers should filter both `events` and `discovery.listings` by `endsAt > now`. See [the jam content contract](docs/jams-content.md).
 
 ## Contribute
 
